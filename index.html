@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tabungan App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- WELCOME -->
+  <section class="screen active" id="welcome">
+    <div class="circle top"></div>
+    <div class="circle left"></div>
+    <div class="circle bottom"></div>
+
+    <div class="welcome-content">
+      <h1>SELAMAT <br> DATANG DI <br> TABUNGAN</h1>
+      <button onclick="showScreen('formScreen')">MASUK</button>
+    </div>
+  </section>
+
+  <!-- FORM TABUNGAN -->
+  <section class="screen" id="formScreen">
+    <div class="container">
+      <div class="image-box">📷</div>
+
+      <input type="text" id="nama" placeholder="NAMA TABUNGAN">
+      <input type="number" id="target" placeholder="TARGET TABUNGAN">
+
+      <div class="buttons">
+        <button>HARIAN</button>
+        <button>MINGGUAN</button>
+        <button>BULANAN</button>
+      </div>
+
+      <input type="number" id="nominal" placeholder="NOMINAL PENGISIAN">
+
+      <button class="save-btn" onclick="saveData()">SIMPAN</button>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="screen" id="dashboard">
+    <div class="container">
+      <div class="top-bar">
+        <button onclick="showScreen('formScreen')">←</button>
+      </div>
+
+      <div class="image-box">📷</div>
+
+      <div class="card">
+        <h3 id="showTarget">RP 0</h3>
+        <small>RP 0 PERHARI</small>
+        <span>0%</span>
+      </div>
+
+      <button class="floating" onclick="showScreen('catatScreen')">📝</button>
+    </div>
+  </section>
+
+  <!-- CATAT TABUNGAN -->
+  <section class="screen" id="catatScreen">
+    <div class="container">
+      <div class="top-bar">
+        <button onclick="showScreen('dashboard')">←</button>
+      </div>
+
+      <div class="image-box">📷</div>
+
+      <div class="card">
+        <h3 id="target2">RP 0</h3>
+        <small>RP 0 PERHARI</small>
+        <span>0%</span>
+      </div>
+
+      <div class="note-box">
+        <h4>CATAT TABUNGAN</h4>
+
+        <div class="tab-btn">
+          <button>Tambah</button>
+          <button>Kurang</button>
+        </div>
+
+        <input type="number" id="saldo" placeholder="NOMINAL">
+        <input type="text" placeholder="KETERANGAN">
+
+        <div class="bottom-btn">
+          <button>BATAL</button>
+          <button onclick="tambahSaldo()">SIMPAN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RINGKASAN -->
+  <section class="screen" id="summary">
+    <div class="container">
+      <div class="top-bar">
+        <button onclick="showScreen('dashboard')">←</button>
+      </div>
+
+      <div class="image-box">📷</div>
+
+      <div class="card">
+        <h3 id="target3">RP 0</h3>
+      </div>
+
+      <div class="summary-box">
+        <div>
+          <h5>TERKUMPUL</h5>
+          <p id="terkumpul">RP 0</p>
+        </div>
+
+        <div>
+          <h5>KEKURANGAN</h5>
+          <p id="kekurangan">RP 0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
